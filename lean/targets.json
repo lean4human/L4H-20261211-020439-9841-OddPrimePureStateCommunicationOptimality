@@ -24,6 +24,30 @@
           "value": "若答案为肯定，该博弈在奇素数消息维数下对每个固定纯共享态的最优成绩都可由其最大纠缠分数确定。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension three is the smallest odd prime. The separate setting is distinct from every field setting. Source dimensions of one give valid product-source cases, and a maximally entangled source gives the upper probability endpoint one.",
+        "correspondence": {
+          "conclusion": "The best success probability is an attained value given by the formula in equation 30. The first greatest-element condition supplies the maximally entangled fraction used in the second.",
+          "correspondence": "The finite residue field represents ordinary settings and an extra setting represents the final basis. Choi positivity and the output partial trace encode channel admissibility. Joint effects and the real trace give the Born score.",
+          "definitions": "Section V equation 18 gives local channels and the joint Born probability. Section VI equations 27 and 28 specify the game. Section V equation 22 and Appendix D equation D8 define the maximally entangled fraction.",
+          "hypotheses": "The statement fixes a normalized finite-dimensional bipartite pure source and uses odd prime message dimensions. The two channel families depend on their respective inputs and the measurement depends on the receiver’s setting.",
+          "reviewer": "site-review-s-BRy-57orb8kYbGGl5noxuwcnD4Pk62B5lR_CtARAI",
+          "scope": "The odd-prime quantifier comes from the setting of Section VI and Proposition 3. The following numerical report explicitly names dimension three. Mixed shared states, composite message dimensions and the proved two-qubit case fall outside the frozen claim.",
+          "source_statement": "The paragraph after equation 30 in Section VI reports that tests in message dimension three suggest the attained score is optimal for pure states. The question takes up this suggestion in the odd-prime setting of Proposition 3."
+        },
+        "dependencies": "The Lean target imports Mathlib and defines the model directly in the proposition. The source correspondence uses the finite-dimensional Choi criterion and the Born rule. The reported numerical observations concern the open direction.",
+        "domains": "The source dimensions are arbitrary positive integers. The two output spaces have the common odd prime dimension. There are two field coordinates per sender input and one more setting than field elements.",
+        "evidence": {
+          "audit_sha256": "edbba5a4dee1ade75a60c26b5033681e599afb4f7e0bf178dc8d99b4b91993f1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "286ce48bd061d4fc70575b8a5d86a55e7fa238f8187ddbd30f258c2163ef3458"
+        },
+        "nonvacuity": "Each positive source space has a basis vector. Replacement channels and measurements with a fixed output show that both feasible sets are inhabited. The finite-dimensional channel and measurement sets are compact and the objective functions continuous.",
+        "preparer": "site-publication-c1cc22f8974364e17ad75382b025a0e0d34dc54c",
+        "reviewer": "site-review-s-BRy-57orb8kYbGGl5noxuwcnD4Pk62B5lR_CtARAI",
+        "source_sha256": "7fa39f242e25c94ca3872c06c2457342fd5feb312db057cf23268f1896a8f186",
+        "target_digest": "1e82f9803d00decdb7c00d059f8f56699189c6f9d6b87770a3e888b05345972f"
+      },
       "source": {
         "authors": [
           "Pharnam Bakhshinezhad",
@@ -37,7 +61,7 @@
         "revision": "c1cc22f8974364e17ad75382b025a0e0d34dc54c",
         "sha256": "7fa39f242e25c94ca3872c06c2457342fd5feb312db057cf23268f1896a8f186"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1e82f9803d00decdb7c00d059f8f56699189c6f9d6b87770a3e888b05345972f"
     }
   }

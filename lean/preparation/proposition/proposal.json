@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every odd prime message dimension $d$ and every fixed finite-dimensional bipartite pure state $\\rho^{AB}=|\\psi\\rangle\\langle\\psi|$, is the maximum average success probability in the symmetric entanglement-assisted prepare-and-measure game below\n$$\nR_d^{\\max}(\\rho^{AB})=\\frac{1+d\\,\\operatorname{EF}_d(\\rho^{AB})}{d+1}\\,?\n$$\nThe authors attain this value in Proposition 3. They report numerical evidence for pure-state optimality in message dimension $d=3$ and report that mixed states can exceed the formula.\n\n## Source or original work\n\nPharnam Bakhshinezhad, Mohammad Mehboudi, Carles Roch i Carceller, Armin Tavakoli. Scalable entanglement certification via quantum communication. PRX Quantum 5, 020319 (2024). arXiv:2401.00796v2. Section VI, page 7, the paragraph immediately following Proposition 3 and equation (30). The strategy model is given in Section V, equation (18). Section VI defines the game in equations (27) and (28), and Appendix D defines the fraction in equation (D8) and proves attainability.\n\n## Definitions and assumptions\n\nAlice and Bob share the fixed pure state $\\rho^{AB}$ on $\\mathbb C^m\\otimes\\mathbb C^n$ for arbitrary positive integers $m,n$. The vector $|\\psi\\rangle$ is a unit vector.",
+      "id": "fixed-finite-dimensional-pure-source",
+      "lean_fragment": "∀ (d : ℕ) (prime : d.Prime), Odd d →\n    letI : NeZero d := ⟨prime.ne_zero⟩\n    ∀ (m n : ℕ), 0 < m → 0 < n →\n      let Input := ZMod d × ZMod d\n      let Setting := Option (ZMod d)\n      let MessagePair := Fin d × Fin d\n      let Choi := fun k : ℕ =>\n        Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ\n      let isChannel := fun (k : ℕ) (J : Choi k) =>\n        J.PosSemidef ∧\n          ∀ a b : Fin k,\n            Finset.univ.sum (fun i : Fin d => J (a, i) (b, i)) =\n              (if a = b then 1 else 0)\n      ∀ ψ : Fin m × Fin n → ℂ,\n        Finset.univ.sum (fun ab : Fin m × Fin n => Complex.normSq (ψ ab)) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Alice and Bob receive inputs $x=(x_0,x_1),\\,y=(y_0,y_1)\\in\\mathbb F_d^2$. Charlie receives a setting $z\\in\\mathbb F_d\\cup\\{\\infty\\}$, where $\\infty$ denotes the paper’s setting $z=d$, and outputs $c\\in\\mathbb F_d$. All three inputs are drawn independently and uniformly. The desired output is\n$$\nw_z(x,y)=\n\\begin{cases}\nx_1+y_1-2z(x_0-y_0), & z\\in\\mathbb F_d,\\\\\nx_0-y_0, & z=\\infty .\n\\end{cases}\n$$\nThe arithmetic in the winning function is in $\\mathbb F_d$.",
+      "id": "inputs-settings-and-winning-function",
+      "lean_fragment": "let Input := ZMod d × ZMod d\n      let Setting := Option (ZMod d)\n      let MessagePair := Fin d × Fin d\n      let Choi := fun k : ℕ =>\n        Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ\n      let isChannel := fun (k : ℕ) (J : Choi k) =>\n        J.PosSemidef ∧\n          ∀ a b : Fin k,\n            Finset.univ.sum (fun i : Fin d => J (a, i) (b, i)) =\n              (if a = b then 1 else 0)\n      ∀ ψ : Fin m × Fin n → ℂ,\n        Finset.univ.sum (fun ab : Fin m × Fin n => Complex.normSq (ψ ab)) = 1 →\n        let encodedState (A : Choi m) (B : Choi n) : Matrix MessagePair MessagePair ℂ :=\n          fun i j =>\n            Finset.univ.sum (fun ab : Fin m × Fin n =>\n              Finset.univ.sum (fun uv : Fin m × Fin n =>\n                ψ ab * star (ψ uv) *\n                  A (ab.1, i.1) (uv.1, j.1) * B (ab.2, i.2) (uv.2, j.2)))\n        let overlap := fun (A : Choi m) (B : Choi n) =>\n          (Finset.univ.sum (fun i : Fin d =>\n            Finset.univ.sum (fun j : Fin d => encodedState A B (i, i) (j, j)))).re /\n              (d : ℝ)\n        let win := fun (z : Setting) (x y : Input) =>\n          match z with\n          | none => x.1 - y.1\n          | some t => x.2 + y.2 - 2 * t * (x.1 - y.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each input, Alice and Bob may apply arbitrary local completely positive trace-preserving maps $\\Lambda_x$ and $\\Gamma_y$ with output space $\\mathbb C^d$ on each side. For each setting Charlie may use any joint POVM $\\{M_{c\\mid z}\\}_{c\\in\\mathbb F_d}$ on the two messages, with every effect positive semidefinite and their sum equal to the identity.",
+      "id": "local-encoding-channels",
+      "lean_fragment": "let Choi := fun k : ℕ =>\n        Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ\n      let isChannel := fun (k : ℕ) (J : Choi k) =>\n        J.PosSemidef ∧\n          ∀ a b : Fin k,\n            Finset.univ.sum (fun i : Fin d => J (a, i) (b, i)) =\n              (if a = b then 1 else 0)\n      ∀ ψ : Fin m × Fin n → ℂ,\n        Finset.univ.sum (fun ab : Fin m × Fin n => Complex.normSq (ψ ab)) = 1 →\n        let encodedState (A : Choi m) (B : Choi n) : Matrix MessagePair MessagePair ℂ :=\n          fun i j =>\n            Finset.univ.sum (fun ab : Fin m × Fin n =>\n              Finset.univ.sum (fun uv : Fin m × Fin n =>\n                ψ ab * star (ψ uv) *\n                  A (ab.1, i.1) (uv.1, j.1) * B (ab.2, i.2) (uv.2, j.2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each setting Charlie may use any joint POVM $\\{M_{c\\mid z}\\}_{c\\in\\mathbb F_d}$ on the two messages, with every effect positive semidefinite and their sum equal to the identity. The Born rule and the average score are\n$$\n\\begin{aligned}\np(c\\mid x,y,z)&=\\operatorname{tr}\\!\\left((\\Lambda_x\\otimes\\Gamma_y)(\\rho^{AB})M_{c\\mid z}\\right),\\\\\nR_d&=\\frac{1}{d^4(d+1)}\\sum_{x,y,z}p\\bigl(w_z(x,y)\\mid x,y,z\\bigr).\n\\end{aligned}\n$$",
+      "id": "joint-measurement-and-born-score",
+      "lean_fragment": "let score := fun (A : Input → Choi m) (B : Input → Choi n)\n            (M : Setting → ZMod d → Matrix MessagePair MessagePair ℂ) =>\n          (Finset.univ.sum (fun x : Input =>\n            Finset.univ.sum (fun y : Input =>\n              Finset.univ.sum (fun z : Setting =>\n                (Matrix.trace (encodedState (A x) (B y) * M z (win z x y))).re)))) /\n            ((d : ℝ) ^ 4 * ((d : ℝ) + 1))\n        ∃ fraction : ℝ,\n          IsGreatest\n            {s : ℝ | ∃ (A : Choi m) (B : Choi n),\n              isChannel m A ∧ isChannel n B ∧ overlap A B = s}\n            fraction ∧\n          IsGreatest\n            {r : ℝ | ∃ (A : Input → Choi m) (B : Input → Choi n)\n                (M : Setting → ZMod d → Matrix MessagePair MessagePair ℂ),\n              (∀ x, isChannel m (A x)) ∧\n              (∀ y, isChannel n (B y)) ∧\n              (∀ z c, (M z c).PosSemidef) ∧\n              (∀ z, Finset.univ.sum (fun c : ZMod d => M z c) = 1) ∧\n              score A B M = r}\n            ((1 + (d : ℝ) * fraction) / ((d : ℝ) + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The maximally entangled fraction is defined by\n$$\n\\begin{aligned}\n|\\phi_d^+\\rangle&=\\frac{1}{\\sqrt d}\\sum_{i=0}^{d-1}|i,i\\rangle,\\\\\n\\operatorname{EF}_d(\\rho^{AB})&=\\max_{\\Lambda,\\Gamma}\\langle\\phi_d^+|(\\Lambda\\otimes\\Gamma)(\\rho^{AB})|\\phi_d^+\\rangle,\n\\end{aligned}\n$$\nwhere $\\Lambda$ and $\\Gamma$ range over all local completely positive trace-preserving maps from the respective source spaces to $\\mathbb C^d$. This maximum uses a single pair of maps independent of the game inputs.",
+      "id": "maximally-entangled-fraction",
+      "lean_fragment": "let overlap := fun (A : Choi m) (B : Choi n) =>\n          (Finset.univ.sum (fun i : Fin d =>\n            Finset.univ.sum (fun j : Fin d => encodedState A B (i, i) (j, j)))).re /\n              (d : ℝ)\n        let win := fun (z : Setting) (x y : Input) =>\n          match z with\n          | none => x.1 - y.1\n          | some t => x.2 + y.2 - 2 * t * (x.1 - y.1)\n        let score := fun (A : Input → Choi m) (B : Input → Choi n)\n            (M : Setting → ZMod d → Matrix MessagePair MessagePair ℂ) =>\n          (Finset.univ.sum (fun x : Input =>\n            Finset.univ.sum (fun y : Input =>\n              Finset.univ.sum (fun z : Setting =>\n                (Matrix.trace (encodedState (A x) (B y) * M z (win z x y))).re)))) /\n            ((d : ℝ) ^ 4 * ((d : ℝ) + 1))\n        ∃ fraction : ℝ,\n          IsGreatest\n            {s : ℝ | ∃ (A : Choi m) (B : Choi n),\n              isChannel m A ∧ isChannel n B ∧ overlap A B = s}\n            fraction ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every odd prime message dimension $d$ and every fixed finite-dimensional bipartite pure state $\\rho^{AB}=|\\psi\\rangle\\langle\\psi|$, is the maximum average success probability in the symmetric entanglement-assisted prepare-and-measure game below\n$$\nR_d^{\\max}(\\rho^{AB})=\\frac{1+d\\,\\operatorname{EF}_d(\\rho^{AB})}{d+1}\\,?\n$$\nThe authors attain this value in Proposition 3. They report numerical evidence for pure-state optimality in message dimension $d=3$ and report that mixed states can exceed the formula.\n\n## Source or original work\n\nPharnam Bakhshinezhad, Mohammad Mehboudi, Carles Roch i Carceller, Armin Tavakoli. Scalable entanglement certification via quantum communication. PRX Quantum 5, 020319 (2024). arXiv:2401.00796v2. Section VI, page 7, the paragraph immediately following Proposition 3 and equation (30). The strategy model is given in Section V, equation (18). Section VI defines the game in equations (27) and (28), and Appendix D defines the fraction in equation (D8) and proves attainability.\n\n## Definitions and assumptions\n\nAlice and Bob share the fixed pure state $\\rho^{AB}$ on $\\mathbb C^m\\otimes\\mathbb C^n$ for arbitrary positive integers $m,n$. The vector $|\\psi\\rangle$ is a unit vector. Alice and Bob receive inputs $x=(x_0,x_1),\\,y=(y_0,y_1)\\in\\mathbb F_d^2$. Charlie receives a setting $z\\in\\mathbb F_d\\cup\\{\\infty\\}$, where $\\infty$ denotes the paper’s setting $z=d$, and outputs $c\\in\\mathbb F_d$. All three inputs are drawn independently and uniformly. The desired output is\n$$\nw_z(x,y)=\n\\begin{cases}\nx_1+y_1-2z(x_0-y_0), & z\\in\\mathbb F_d,\\\\\nx_0-y_0, & z=\\infty .\n\\end{cases}\n$$\nThe arithmetic in the winning function is in $\\mathbb F_d$.\n\nFor each input, Alice and Bob may apply arbitrary local completely positive trace-preserving maps $\\Lambda_x$ and $\\Gamma_y$ with output space $\\mathbb C^d$ on each side. For each setting Charlie may use any joint POVM $\\{M_{c\\mid z}\\}_{c\\in\\mathbb F_d}$ on the two messages, with every effect positive semidefinite and their sum equal to the identity. The Born rule and the average score are\n$$\n\\begin{aligned}\np(c\\mid x,y,z)&=\\operatorname{tr}\\!\\left((\\Lambda_x\\otimes\\Gamma_y)(\\rho^{AB})M_{c\\mid z}\\right),\\\\\nR_d&=\\frac{1}{d^4(d+1)}\\sum_{x,y,z}p\\bigl(w_z(x,y)\\mid x,y,z\\bigr).\n\\end{aligned}\n$$\nThe maximum ranges over all these strategies for the fixed state. Shared classical randomness independent of the inputs is allowed. It averages the scores of fixed strategies, so it gives the same maximum.",
+      "id": "optimal-score-attained-value-and-shared-randomness",
+      "lean_fragment": "∃ fraction : ℝ,\n          IsGreatest\n            {s : ℝ | ∃ (A : Choi m) (B : Choi n),\n              isChannel m A ∧ isChannel n B ∧ overlap A B = s}\n            fraction ∧\n          IsGreatest\n            {r : ℝ | ∃ (A : Input → Choi m) (B : Input → Choi n)\n                (M : Setting → ZMod d → Matrix MessagePair MessagePair ℂ),\n              (∀ x, isChannel m (A x)) ∧\n              (∀ y, isChannel n (B y)) ∧\n              (∀ z c, (M z c).PosSemidef) ∧\n              (∀ z, Finset.univ.sum (fun c : ZMod d => M z c) = 1) ∧\n              score A B M = r}\n            ((1 + (d : ℝ) * fraction) / ((d : ℝ) + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c1cc22f8974364e17ad75382b025a0e0d34dc54c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition specifies arbitrary local encoding channels and arbitrary joint measurements and asks whether the stated score is an attained maximum in each odd prime message dimension.",
+      "credit": "Pharnam Bakhshinezhad, Mohammad Mehboudi, Carles Roch i Carceller and Armin Tavakoli give the attaining protocol in Proposition 3 and Appendix D. They report numerical evidence for pure-state optimality in message dimension three. Their Proposition 2 proves the corresponding two-qubit case.",
+      "motivation": "A sharp score for every fixed pure shared state would determine exactly how its maximally entangled fraction limits this communication game.",
+      "statement": "For every odd prime message dimension $d$ and every fixed finite-dimensional bipartite pure state $\\rho^{AB}=|\\psi\\rangle\\langle\\psi|$, is the maximum average success probability in the symmetric entanglement-assisted prepare-and-measure game below\n$$\nR_d^{\\max}(\\rho^{AB})=\\frac{1+d\\,\\operatorname{EF}_d(\\rho^{AB})}{d+1}\\,?\n$$\nThe authors attain this value in Proposition 3. They report numerical evidence for pure-state optimality in message dimension $d=3$ and report that mixed states can exceed the formula.",
+      "title": "Is the maximally entangled fraction formula optimal for pure shared states?"
+    },
+    "zh": {
+      "contribution": "Lean 命题给出任意局部编码信道和任意联合测量的策略模型，并询问论文给出的可达成绩是否在每个奇素数消息维数下达到最优。",
+      "credit": "Pharnam Bakhshinezhad、Mohammad Mehboudi、Carles Roch i Carceller 和 Armin Tavakoli 在命题三及附录 D 给出可达协议，并报告消息维数为三时支持纯态最优性的数值证据。原文命题二证明了相应的双量子比特情形。",
+      "motivation": "确定每个固定纯共享态的最优通信成绩，可以精确刻画其最大纠缠分数对这个博弈的限制。",
+      "statement": "对每个奇素数消息维数 $d$ 和每个固定的有限维二体纯态 $\\rho^{AB}=|\\psi\\rangle\\langle\\psi|$，下述对称纠缠辅助制备与测量博弈的最大平均成功概率是否满足\n$$\nR_d^{\\max}(\\rho^{AB})=\\frac{1+d\\,\\operatorname{EF}_d(\\rho^{AB})}{d+1}\\,?\n$$\n作者在命题 3 中给出了达到该值的策略。他们报告了消息维数 $d=3$ 时支持纯态最优性的数值证据，并指出有些混态可以超过该值。",
+      "title": "最大纠缠分数公式能否给出纯共享态的最优通信成绩？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-020439-9841-OddPrimePureStateCommunicationOptimality",
+  "review_scope": {
+    "boundary_cases": "Dimension three is the smallest odd prime. The separate setting is distinct from every field setting. Source dimensions of one give valid product-source cases, and a maximally entangled source gives the upper probability endpoint one.",
+    "correspondence": {
+      "conclusion": "The best success probability is an attained value given by the formula in equation 30. The first greatest-element condition supplies the maximally entangled fraction used in the second.",
+      "correspondence": "The finite residue field represents ordinary settings and an extra setting represents the final basis. Choi positivity and the output partial trace encode channel admissibility. Joint effects and the real trace give the Born score.",
+      "definitions": "Section V equation 18 gives local channels and the joint Born probability. Section VI equations 27 and 28 specify the game. Section V equation 22 and Appendix D equation D8 define the maximally entangled fraction.",
+      "hypotheses": "The statement fixes a normalized finite-dimensional bipartite pure source and uses odd prime message dimensions. The two channel families depend on their respective inputs and the measurement depends on the receiver’s setting.",
+      "reviewer": "site-review-s-BRy-57orb8kYbGGl5noxuwcnD4Pk62B5lR_CtARAI",
+      "scope": "The odd-prime quantifier comes from the setting of Section VI and Proposition 3. The following numerical report explicitly names dimension three. Mixed shared states, composite message dimensions and the proved two-qubit case fall outside the frozen claim.",
+      "source_statement": "The paragraph after equation 30 in Section VI reports that tests in message dimension three suggest the attained score is optimal for pure states. The question takes up this suggestion in the odd-prime setting of Proposition 3."
+    },
+    "dependencies": "The Lean target imports Mathlib and defines the model directly in the proposition. The source correspondence uses the finite-dimensional Choi criterion and the Born rule. The reported numerical observations concern the open direction.",
+    "domains": "The source dimensions are arbitrary positive integers. The two output spaces have the common odd prime dimension. There are two field coordinates per sender input and one more setting than field elements.",
+    "nonvacuity": "Each positive source space has a basis vector. Replacement channels and measurements with a fixed output show that both feasible sets are inhabited. The finite-dimensional channel and measurement sets are compact and the objective functions continuous.",
+    "preparer": "site-publication-c1cc22f8974364e17ad75382b025a0e0d34dc54c",
+    "reviewer": "site-review-s-BRy-57orb8kYbGGl5noxuwcnD4Pk62B5lR_CtARAI",
+    "source_sha256": "7fa39f242e25c94ca3872c06c2457342fd5feb312db057cf23268f1896a8f186",
+    "target_digest": "1e82f9803d00decdb7c00d059f8f56699189c6f9d6b87770a3e888b05345972f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pharnam Bakhshinezhad",
+      "Mohammad Mehboudi",
+      "Carles Roch i Carceller",
+      "Armin Tavakoli"
+    ],
+    "locator": "Section VI, page 7, the paragraph immediately following Proposition 3 and equation (30).",
+    "path": "README.md",
+    "prior_credit": "Bakhshinezhad, Mehboudi, Roch i Carceller and Tavakoli proved attainability in Proposition 3 and Appendix D and reported numerical evidence for optimality on pure states in message dimension three. Proposition 2 and Appendix C prove optimality for the two-qubit pure-state case of the qubit game.",
+    "revision": "c1cc22f8974364e17ad75382b025a0e0d34dc54c",
+    "sha256": "7fa39f242e25c94ca3872c06c2457342fd5feb312db057cf23268f1896a8f186"
+  },
+  "source_digest": "7fa39f242e25c94ca3872c06c2457342fd5feb312db057cf23268f1896a8f186",
+  "sources": {
+    "README.md": {
+      "sha256": "7fa39f242e25c94ca3872c06c2457342fd5feb312db057cf23268f1896a8f186"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder in\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (prime : d.Prime), Odd d →\n    letI : NeZero d := ⟨prime.ne_zero⟩\n    ∀ (m n : ℕ), 0 < m → 0 < n →\n      let Input := ZMod d × ZMod d\n      let Setting := Option (ZMod d)\n      let MessagePair := Fin d × Fin d\n      let Choi := fun k : ℕ =>\n        Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ\n      let isChannel := fun (k : ℕ) (J : Choi k) =>\n        J.PosSemidef ∧\n          ∀ a b : Fin k,\n            Finset.univ.sum (fun i : Fin d => J (a, i) (b, i)) =\n              (if a = b then 1 else 0)\n      ∀ ψ : Fin m × Fin n → ℂ,\n        Finset.univ.sum (fun ab : Fin m × Fin n => Complex.normSq (ψ ab)) = 1 →\n        let encodedState (A : Choi m) (B : Choi n) : Matrix MessagePair MessagePair ℂ :=\n          fun i j =>\n            Finset.univ.sum (fun ab : Fin m × Fin n =>\n              Finset.univ.sum (fun uv : Fin m × Fin n =>\n                ψ ab * star (ψ uv) *\n                  A (ab.1, i.1) (uv.1, j.1) * B (ab.2, i.2) (uv.2, j.2)))\n        let overlap := fun (A : Choi m) (B : Choi n) =>\n          (Finset.univ.sum (fun i : Fin d =>\n            Finset.univ.sum (fun j : Fin d => encodedState A B (i, i) (j, j)))).re /\n              (d : ℝ)\n        let win := fun (z : Setting) (x y : Input) =>\n          match z with\n          | none => x.1 - y.1\n          | some t => x.2 + y.2 - 2 * t * (x.1 - y.1)\n        let score := fun (A : Input → Choi m) (B : Input → Choi n)\n            (M : Setting → ZMod d → Matrix MessagePair MessagePair ℂ) =>\n          (Finset.univ.sum (fun x : Input =>\n            Finset.univ.sum (fun y : Input =>\n              Finset.univ.sum (fun z : Setting =>\n                (Matrix.trace (encodedState (A x) (B y) * M z (win z x y))).re)))) /\n            ((d : ℝ) ^ 4 * ((d : ℝ) + 1))\n        ∃ fraction : ℝ,\n          IsGreatest\n            {s : ℝ | ∃ (A : Choi m) (B : Choi n),\n              isChannel m A ∧ isChannel n B ∧ overlap A B = s}\n            fraction ∧\n          IsGreatest\n            {r : ℝ | ∃ (A : Input → Choi m) (B : Input → Choi n)\n                (M : Setting → ZMod d → Matrix MessagePair MessagePair ℂ),\n              (∀ x, isChannel m (A x)) ∧\n              (∀ y, isChannel n (B y)) ∧\n              (∀ z c, (M z c).PosSemidef) ∧\n              (∀ z, Finset.univ.sum (fun c : ZMod d => M z c) = 1) ∧\n              score A B M = r}\n            ((1 + (d : ℝ) * fraction) / ((d : ℝ) + 1))\n",
+    "state": "preparing",
+    "target_digest": "1e82f9803d00decdb7c00d059f8f56699189c6f9d6b87770a3e888b05345972f"
+  },
+  "target_id": "proposition"
+}

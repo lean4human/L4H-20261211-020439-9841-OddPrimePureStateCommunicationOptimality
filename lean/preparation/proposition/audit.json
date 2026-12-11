@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least message dimension is three. Source dimensions of one are valid and include pure product states.",
+      "clause": "fixed-finite-dimensional-pure-source",
+      "conclusion": "For each fixed normalized pure state the claim compares two attained maxima, each optimized using that state.",
+      "definitions": "The complex array is a vector in the tensor product of the source spaces. Its outer product is the pure density matrix used by the encoder.",
+      "dependencies": "Section V sets up the bipartite source and local encoding maps. Section VI sets the odd-prime range of the message dimension.",
+      "hypotheses": "Primality and oddness constrain the message dimension only. Positivity and normalization constrain the source spaces and vector.",
+      "nonvacuity": "A positive source dimension on each side gives a product basis vector of squared norm one, so the source hypotheses are jointly satisfiable.",
+      "quantifiers": "Lean quantifies over every odd prime message dimension, both positive source dimensions and every normalized coefficient array on their product.",
+      "scope_and_credit": "The proposal uses the odd-prime range of Proposition 3 for the pure-state optimality question that follows it. The numerical evidence reported there is for dimension three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite setting zero uses the sum of the second coordinates. The extra setting remains a separate case represented by none.",
+      "clause": "inputs-settings-and-winning-function",
+      "conclusion": "The finite-setting winner is the sum of the second coordinates minus twice the setting times the difference of the first coordinates. The extra setting returns that difference.",
+      "definitions": "The Input and Setting aliases use a pair of residues and an optional residue. The win definition uses the coefficients and signs from equation 27.",
+      "dependencies": "Section VI specifies equation 27 and the input and output ranges. The Input and Setting aliases and the win function implement those ranges.",
+      "hypotheses": "An odd prime makes the residue arithmetic a field and makes two nonzero. Its elements represent the integers from zero through the dimension minus one.",
+      "nonvacuity": "Both sets of sender inputs contain the zero pair, and the settings include both the field zero and the additional setting.",
+      "quantifiers": "Each sender input ranges over two field coordinates. Charlie has one setting per field element, one extra setting and one output per field element.",
+      "scope_and_credit": "The same game appears in Conjecture 1 and Proposition 3. The present optimization uses a fixed shared pure source and the channels allowed by the symmetric model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Channel inputs can have different dimensions. The formula also works on a one-dimensional source and permits trace-and-prepare channels.",
+      "clause": "local-encoding-channels",
+      "conclusion": "The double sum applies the two local maps to each source matrix unit with the coefficient supplied by the normalized pure-state outer product.",
+      "definitions": "The Choi entry with indices a and i, b and j is the output entry i and j of the image of the source matrix unit with indices a and b.",
+      "dependencies": "The CPTP model comes from equation 18. The Choi matrix criterion translates that finite-dimensional model to a proposition over matrices.",
+      "hypotheses": "Each Choi matrix is positive semidefinite and its output partial trace is the input identity, expressing complete positivity and trace preservation.",
+      "nonvacuity": "Constant-output state preparation gives an admissible channel for each sender and for each input.",
+      "quantifiers": "Alice and Bob choose one local channel per respective input. Optimality of the score ranges over both entire input-indexed families.",
+      "scope_and_credit": "The unrestricted local channel families implement the symmetric setting of Section V. The unassisted theorem optimizes independent product messages.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both finite settings and the extra setting use the same Born rule and weight. The odd-prime hypothesis gives a positive averaging denominator.",
+      "clause": "joint-measurement-and-born-score",
+      "conclusion": "There are the fourth power of the message dimension times one more than that dimension many input triples, which gives the divisor of the score.",
+      "definitions": "The matrix product in the trace uses the encoded state and the effect indexed by the winning output. The real part represents the real Born probability.",
+      "dependencies": "The Born probabilities use equation 18 and the score uses equation 28. The encoded state and win definitions supply the two arguments needed by score.",
+      "hypotheses": "All effects are positive semidefinite and the effects for each fixed setting sum to the identity on the tensor product of the two messages.",
+      "nonvacuity": "A joint measurement that puts the identity at one output and zero at every other output is valid for each setting.",
+      "quantifiers": "The score averages over every ordered pair of sender inputs and every receiver setting. Each setting has a measurement effect for each field-valued output.",
+      "scope_and_credit": "Charlie ranges over arbitrary joint measurements in the paper’s strategy model. Product measurements are used to attain the value in Proposition 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a product source, product output states have overlap at most the reciprocal of the message dimension and matching computational basis outputs attain it.",
+      "clause": "maximally-entangled-fraction",
+      "conclusion": "The first greatest-element condition identifies the achieved maximum of these overlaps and quantifies over no game inputs.",
+      "definitions": "The normalized maximally entangled vector has equal coefficients on diagonal basis pairs. Its overlap is the real sum of the corresponding output entries divided by the message dimension.",
+      "dependencies": "The maximization is the one in equation 22 and Appendix D equation D8. The normalization of the standard vector accounts for the single division.",
+      "hypotheses": "Both maps must satisfy the same positive Choi and trace-preservation conditions as the game channels, with outputs of the message dimension.",
+      "nonvacuity": "Both parties can prepare matching basis states. In finite dimensions the feasible Choi sets are closed and bounded with fixed trace and the overlap is continuous.",
+      "quantifiers": "The source state stays fixed and the overlap is optimized over one pair of input-independent local output channels.",
+      "scope_and_credit": "This fraction is a property of the fixed state optimized over local maps. Appendix D uses the optimizing maps as preprocessing for an attaining game strategy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a product source the value specializes to two divided by one plus the message dimension. A standard maximally entangled source has fraction one and the value is one.",
+      "clause": "optimal-score-attained-value-and-shared-randomness",
+      "conclusion": "A greatest element must be attained and bound every score from above. The requested value is one plus the message dimension times the fraction, divided by one plus the message dimension.",
+      "definitions": "The score set uses strategies with fixed channel and effect data. Input-independent shared classical randomness takes convex averages of these scores and has the same maximum.",
+      "dependencies": "Section V permits shared classical randomness, equation 30 gives the attained value and Appendix D derives it for a specified protocol.",
+      "hypotheses": "This maximum uses the normalized fixed pure source and the fraction obtained from the first greatest-element condition.",
+      "nonvacuity": "The paper gives an attaining strategy in Proposition 3 and Appendix D. A deterministic choice of that strategy also belongs to the model with shared randomness.",
+      "quantifiers": "For each fixed state the second greatest-element condition compares the value with the score of every admissible pair of channel families and joint measurement.",
+      "scope_and_credit": "The four paper authors give attainability and report pure-state numerical evidence in dimension three. The universal upper bound or a pure-state counterexample is the open part.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "286ce48bd061d4fc70575b8a5d86a55e7fa238f8187ddbd30f258c2163ef3458",
+  "repository": "lean4human/L4H-20261211-020439-9841-OddPrimePureStateCommunicationOptimality",
+  "reviewer_operation": "site-review-s-BRy-57orb8kYbGGl5noxuwcnD4Pk62B5lR_CtARAI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source clauses cover the fixed pure state, both input alphabets, the extra setting, the two winning cases, local encoding channels, the joint measurement, the uniform Born score and maximally entangled fraction. The two greatest-element predicates express the two optimizations and include their attainment. The contribution of shared classical randomness follows by convex averaging. The original question is the pure-state optimality suggestion immediately after equation 30. Section VI and Proposition 3 supply the odd-prime domain for this formulation, and dimension three is the range of the numerical evidence. Appendix D supplies attainability.",
+  "source_digest": "7fa39f242e25c94ca3872c06c2457342fd5feb312db057cf23268f1896a8f186",
+  "target_id": "proposition"
+}

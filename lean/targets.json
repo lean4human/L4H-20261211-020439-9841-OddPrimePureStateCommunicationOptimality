@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-020439-9841-OddPrimePureStateCommunicationOptimality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every odd prime message dimension $d$ and every fixed finite-dimensional bipartite pure state $\\rho^{AB}=|\\psi\\rangle\\langle\\psi|$, is the maximum average success probability in the symmetric entanglement-assisted prepare-and-measure game below\n$$\nR_d^{\\max}(\\rho^{AB})=\\frac{1+d\\,\\operatorname{EF}_d(\\rho^{AB})}{d+1}\\,?\n$$\nThe authors attain this value in Proposition 3. They report numerical evidence for pure-state optimality in message dimension $d=3$ and report that mixed states can exceed the formula.",
+          "title": "Is the maximally entangled fraction formula optimal for pure shared states?",
+          "value": "An affirmative answer would characterize the best score of this odd-prime communication game for each fixed pure shared state in terms of its maximally entangled fraction."
+        },
+        "zh": {
+          "statement": "对每个奇素数消息维数 $d$ 和每个固定的有限维二体纯态 $\\rho^{AB}=|\\psi\\rangle\\langle\\psi|$，下述对称纠缠辅助制备与测量博弈的最大平均成功概率是否满足\n$$\nR_d^{\\max}(\\rho^{AB})=\\frac{1+d\\,\\operatorname{EF}_d(\\rho^{AB})}{d+1}\\,?\n$$\n作者在命题 3 中给出了达到该值的策略。他们报告了消息维数 $d=3$ 时支持纯态最优性的数值证据，并指出有些混态可以超过该值。",
+          "title": "最大纠缠分数公式能否给出纯共享态的最优通信成绩？",
+          "value": "若答案为肯定，该博弈在奇素数消息维数下对每个固定纯共享态的最优成绩都可由其最大纠缠分数确定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pharnam Bakhshinezhad",
+          "Mohammad Mehboudi",
+          "Carles Roch i Carceller",
+          "Armin Tavakoli"
+        ],
+        "locator": "Section VI, page 7, the paragraph immediately following Proposition 3 and equation (30).",
+        "path": "README.md",
+        "prior_credit": "Bakhshinezhad, Mehboudi, Roch i Carceller and Tavakoli proved attainability in Proposition 3 and Appendix D and reported numerical evidence for optimality on pure states in message dimension three. Proposition 2 and Appendix C prove optimality for the two-qubit pure-state case of the qubit game.",
+        "revision": "c1cc22f8974364e17ad75382b025a0e0d34dc54c",
+        "sha256": "7fa39f242e25c94ca3872c06c2457342fd5feb312db057cf23268f1896a8f186"
+      },
+      "state": "preparing",
+      "target_digest": "1e82f9803d00decdb7c00d059f8f56699189c6f9d6b87770a3e888b05345972f"
+    }
+  }
 }
